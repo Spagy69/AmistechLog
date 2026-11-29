@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#f5f4f0" />
+    <meta name="description" content="Updates and patch notes for My Summer Car and My Winter Car." />
+    <title>Amistech Log</title>
+    <link rel="stylesheet" href="/styles.css" />
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <main class="page">
+      <header class="site-header">
+        <a class="brand" href="/" aria-label="Amistech Log home">amistech<span>log</span></a>
+        <span class="header-note">Game updates, in one place</span>
+      </header>
+
+      <section class="intro" aria-labelledby="page-title">
+        <p class="eyebrow">THE COMMUNITY LOG</p>
+        <h1 id="page-title">Latest updates</h1>
+        <p class="intro-copy">Patch notes from the worlds of Amistech Games.</p>
+      </section>
+
+      <section aria-label="Choose a game">
+        <div class="tabs" role="tablist" aria-label="Game changelogs">
+          <button class="tab" id="tab-msc" role="tab" aria-selected="true" aria-controls="panel-msc" data-game="msc">My Summer Car</button>
+          <button class="tab" id="tab-mwc" role="tab" aria-selected="false" aria-controls="panel-mwc" data-game="mwc" tabindex="-1">My Winter Car</button>
+        </div>
+
+        <div class="game-heading">
+          <h2 id="game-title">My Summer Car changelog</h2>
+          <span class="source-label">Via Steam Community</span>
+        </div>
+        <div id="updates" class="updates" role="tabpanel" aria-labelledby="tab-msc" tabindex="0"></div>
+        <p id="status" class="status" role="status" aria-live="polite">Loading updates…</p>
+      </section>
+
+      <footer class="site-footer">
+        <span>Amistech Log</span>
+        <span>Unofficial community project · Updates link to their original source</span>
+      </footer>
+    </main>
+  </body>
+</html>

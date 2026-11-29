@@ -1,0 +1,16 @@
+{
+  "name": "amistech-log",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "db:local": "wrangler d1 migrations apply amistech-log --local",
+    "db:remote": "wrangler d1 migrations apply amistech-log --remote"
+  },
+  "devDependencies": {
+    "typescript": "^5.9.3",
+    "wrangler": "^4.169.1"
+  }
+}
