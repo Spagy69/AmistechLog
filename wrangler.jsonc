@@ -11,7 +11,7 @@
     {
       "binding": "DB",
       "database_name": "amistech-log",
-      "database_id": "REPLACE_WITH_D1_DATABASE_ID",
+      "database_id": "5420931c-95e1-419e-8404-527b1191ac91",
       "migrations_dir": "migrations"
     }
   ],

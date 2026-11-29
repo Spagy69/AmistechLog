@@ -9,17 +9,21 @@
     <link rel="stylesheet" href="/styles.css" />
     <script src="/app.js" defer></script>
   </head>
-  <body>
+  <body data-game="msc">
     <main class="page">
       <header class="site-header">
         <a class="brand" href="/" aria-label="Amistech Log home">amistech<span>log</span></a>
-        <span class="header-note">Game updates, in one place</span>
+        <div class="header-tools">
+          <span class="header-note">Steam Community patch notes</span>
+          <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Enable dark mode" aria-pressed="false">
+            <span>Dark mode</span><span class="toggle-track" aria-hidden="true"><span></span></span>
+          </button>
+        </div>
       </header>
 
       <section class="intro" aria-labelledby="page-title">
-        <p class="eyebrow">THE COMMUNITY LOG</p>
-        <h1 id="page-title">Latest updates</h1>
-        <p class="intro-copy">Patch notes from the worlds of Amistech Games.</p>
+        <h1 id="page-title">Amistech patch notes</h1>
+        <p class="intro-copy">Updates for My Summer Car and My Winter Car.</p>
       </section>
 
       <section aria-label="Choose a game">
@@ -30,7 +34,7 @@
 
         <div class="game-heading">
           <h2 id="game-title">My Summer Car changelog</h2>
-          <span class="source-label">Via Steam Community</span>
+          <span class="source-label">Steam Community</span>
         </div>
         <div id="updates" class="updates" role="tabpanel" aria-labelledby="tab-msc" tabindex="0"></div>
         <p id="status" class="status" role="status" aria-live="polite">Loading updates…</p>
@@ -38,7 +42,7 @@
 
       <footer class="site-footer">
         <span>Amistech Log</span>
-        <span>Unofficial community project · Updates link to their original source</span>
+        <span>Unofficial community project · Original notes stay on Steam</span>
       </footer>
     </main>
   </body>

@@ -1,6 +1,6 @@
 # Amistech Log
 
-Minimalistický přehled patch notes pro My Summer Car a My Winter Car. Aktualizace se načítají z veřejného Steam Web API a plný text se dohledává v původním oznámení Steam Community. Stránka běží na Cloudflare Workers Static Assets, API na Workers a uložené záznamy v D1.
+Minimalistický přehled patch notes pro My Summer Car a My Winter Car. Aktualizace se synchronizují z veřejného Steam Web API a Steam Community RSS a ukládají do Cloudflare D1. Stránka i API běží na Cloudflare Workers.
 
 ## Lokální spuštění
 
@@ -27,3 +27,5 @@ Produkční synchronizace běží každou hodinu.
 - Zobrazují se položky Steam Community s tagem `patchnotes`. Odkaz u každé položky vede na původní oznámení.
 
 Soukromý zdrojový repozitář: [Spagy69/AmistechLog](https://github.com/Spagy69/AmistechLog).
+
+Design direction adapted with Unslop by Damir Sokolovsky, licensed under CC BY 4.0.
