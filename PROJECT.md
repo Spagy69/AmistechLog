@@ -1,51 +1,51 @@
-# Amistech Log
+# Amistech Log — Project Plan
 
-## Cíl
+## Goal
 
-Jednoduchý, minimalistický web s přehledem aktualizací pro **My Summer Car** a **My Winter Car**. Poběží na Cloudflare Workers a zdrojový kód bude v soukromém GitHub repozitáři.
+Maintain a small, reliable changelog for My Summer Car (MSC) and My Winter Car (MWC). The public site runs on Cloudflare Workers, with D1 storing synchronized announcements.
 
-## Podoba webu
+## Product
 
-- Dvě záložky: **My Summer Car changelog** a **My Winter Car changelog**.
-- Aktuality v obráceném chronologickém pořadí.
-- Každá položka má datum, název, poznámky k aktualizaci a odkaz na původní oznámení.
-- Jednoduchý responzivní vzhled, světlý a tmavý režim.
-- Dvě střídmé barevné varianty: letní zelená a zimní modrá; zbytek UI zůstává neutrální.
-- Aktualizace jsou vysázené po řádcích; datum, osa a obsah mají vlastní sloupce. Tečka je vycentrovaná na osu.
+- Two tabs: My Summer Car and My Winter Car
+- Newest updates first, with dates, titles, individually formatted change notes, and links to Steam
+- Responsive layout, light/dark theme, summer green and winter blue accents
+- No accounts, analytics, or user-submitted data
 
-## Zdroj a synchronizace
+## Sources and synchronization
 
-- Zdrojem jsou vývojářem zveřejněné **Steam Community patch notes** z veřejného Steam Web API `ISteamNews/GetNewsForApp/v2/`; pro plný text se využívá Steam Community RSS / oznámení.
-- SteamDB může posloužit ke kontrole přehledu, ale web na něm nebude záviset.
-- App ID: My Summer Car `516750`; My Winter Car `4164420`.
-- Cloudflare Worker bude každou hodinu načítat patch notes a ukládat je do Cloudflare D1. Klíčem pro deduplikaci bude Steam `gid`.
-- API webu vrátí uložené záznamy pro zvolenou hru. Každá odrážka je samostatný řádek; odkaz vede na originální oznámení.
-- Veřejná API odpověď může změnit formát nebo být nedostupná; při chybě synchronizace ponechat poslední uložené záznamy.
+- Steam's public `ISteamNews/GetNewsForApp` API supplies patch-note entries (`appid` 516750 and 4164420).
+- Steam Community sources provide announcement text and original links: RSS for MWC and the announcements page for MSC.
+- A Cloudflare Cron Trigger runs hourly (UTC). Entries are upserted into D1 using Steam `gid` as the unique key.
+- `/api/msc` and `/api/mwc` return the stored entries. If a sync fails, existing D1 records remain available.
+- SteamDB can be used for manual cross-checking; the application does not depend on it.
 
-## Stav MVP
+## Design direction
 
-- [x] Základní stránka se dvěma přepínatelnými záložkami.
-- [x] Worker API pro seznam aktualit.
-- [x] D1 migrace a hodinová synchronizace Steam API.
-- [x] Prázdný a chybový stav.
-- [x] Cloudflare účet připojen, D1 databáze vytvořena a migrace aplikována.
-- [x] Soukromé GitHub repo `Spagy69/AmistechLog` založeno; první verze pushnuta.
-- [x] Předsazovací náhled na localhost se synchronizovanými poznámkami.
-- [x] Vzhled doladěn podle Unslop: sans-serif, neutrální plochy, herní barevný akcent, vycentrovaná timeline, tmavý režim.
-- [x] Nasadit na Cloudflare Workers po odsouhlasení náhledu.
-- [x] Ověřit veřejnou stránku, obě API a první produkční synchronizaci.
+Patch notes for players: practical, calm, and a little worn; the world is a Finnish garage beside summer roads and winter ice. The interface stays neutral, game colors are restrained accents, and a thin aligned timeline is the signature detail.
 
-## GitHub a nasazení
+## Current status
 
-- Soukromý repozitář: `Spagy69/AmistechLog`.
-- Změny pushovat přes Git; nikdy neukládat přístupové tokeny do repozitáře.
-- Cloudflare nasazení provést přes Wrangler; účet a D1 už jsou nakonfigurované.
-- Náhled před nasazením: `http://127.0.0.1:8787/`.
-- Produkční web: `https://amistech-log.spagy.workers.dev/`.
-- První synchronizace naplnila D1: MSC 28 položek, MWC 12 položek. Další běhy každou hodinu podle Cron Triggeru `0 * * * *`.
+- [x] Two accessible, keyboard-operable game tabs
+- [x] Worker API backed by D1
+- [x] Hourly production Cron Trigger
+- [x] Local and remote D1 migrations
+- [x] Separate line formatting for change notes
+- [x] Responsive light/dark themes
+- [x] Production deployment and first data sync
+- [x] Public production checks: page and both APIs respond successfully
+- [ ] Continue monitoring Steam source format changes
 
-## Průběžná údržba plánu
+Production site: https://amistech-log.spagy.workers.dev/
 
-`PROJECT.md` udržovat jako hlavní záznam cíle, stavu a důležitých rozhodnutí. Po každém větším kroku upravit checklist a zaznamenat změněná rozhodnutí.
+## Repository and safe operations
 
-Design direction: patch notes pro hráče; věcný, lehce opotřebovaný, přehledný charakter; svět finské garáže a zimních silnic; barva se soustředí do herních akcentů a samotných poznámek; podpisový prvek je tenká timeline s přesně vycentrovanými body.
+- Keep project documentation and source in English.
+- Never commit credentials, local database files, `.dev.vars`, or personal machine paths.
+- Use a separate D1 database when deploying a fork or a development environment.
+- Keep this plan updated after substantial product or deployment changes.
+
+## Further reading
+
+- [README.md](README.md) — setup and deployment
+- [CONTRIBUTING.md](CONTRIBUTING.md) — local development and change workflow
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — data flow and component responsibilities
