@@ -32,7 +32,8 @@ Jednoduchý, minimalistický web s přehledem aktualizací pro **My Summer Car**
 - [x] Soukromé GitHub repo `Spagy69/AmistechLog` založeno; první verze pushnuta.
 - [x] Předsazovací náhled na localhost se synchronizovanými poznámkami.
 - [x] Vzhled doladěn podle Unslop: sans-serif, neutrální plochy, herní barevný akcent, vycentrovaná timeline, tmavý režim.
-- [ ] Nasadit na Cloudflare Workers až po odsouhlasení náhledu.
+- [x] Nasadit na Cloudflare Workers po odsouhlasení náhledu.
+- [x] Ověřit veřejnou stránku, obě API a první produkční synchronizaci.
 
 ## GitHub a nasazení
 
@@ -40,6 +41,8 @@ Jednoduchý, minimalistický web s přehledem aktualizací pro **My Summer Car**
 - Změny pushovat přes Git; nikdy neukládat přístupové tokeny do repozitáře.
 - Cloudflare nasazení provést přes Wrangler; účet a D1 už jsou nakonfigurované.
 - Náhled před nasazením: `http://127.0.0.1:8787/`.
+- Produkční web: `https://amistech-log.spagy.workers.dev/`.
+- První synchronizace naplnila D1: MSC 28 položek, MWC 12 položek. Další běhy každou hodinu podle Cron Triggeru `0 * * * *`.
 
 ## Průběžná údržba plánu
 
