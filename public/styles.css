@@ -134,8 +134,9 @@ h1 {
   position: absolute;
   top: -24px;
   bottom: -24px;
-  left: 11px;
-  width: 1px;
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
   background: var(--line);
   content: "";
 }
@@ -144,9 +145,10 @@ h1 {
 .update-track::after {
   position: absolute;
   top: 8px;
-  left: 6px;
-  width: 11px;
-  height: 11px;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  transform: translateX(-50%);
   border: 1px solid var(--accent);
   border-radius: 50%;
   background: var(--paper);
@@ -176,10 +178,10 @@ h1 {
   .update { grid-template-columns: 16px minmax(0, 1fr); padding: 20px 0; }
   .update-date { grid-column: 2; padding: 0 0 8px; }
   .update-track { grid-column: 1; grid-row: 1 / span 2; }
-  .update-track::before { top: -20px; bottom: -20px; left: 7px; }
+  .update-track::before { top: -20px; bottom: -20px; }
   .update:first-child .update-track::before { top: 4px; }
   .update:last-child .update-track::before { bottom: 0; }
-  .update-track::after { top: 3px; left: 2px; }
+  .update-track::after { top: 3px; }
   .update-content { grid-column: 2; }
   .site-footer { flex-direction: column; gap: 8px; }
 }
